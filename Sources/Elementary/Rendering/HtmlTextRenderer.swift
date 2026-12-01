@@ -1,8 +1,3 @@
-#if os(iOS)
-import Foundation
-#endif
-
-#if !hasFeature(Embedded)
 struct HTMLTextRenderer: _HTMLRendering {
     private var result: [UInt8] = []
 
@@ -63,11 +58,8 @@ struct PrettyHTMLTextRenderer {
         }
 
         if currentInlineText.contains("\n") {
-            #if os(iOS)
-            currentInlineText = currentInlineText.replacingOccurrences(of: "\n", with: "\n\(currentIndentation)")
-            #else
-            currentInlineText.replace("\n", with: "\n\(currentIndentation)")
-            #endif
+            currentInlineText = currentInlineText.split(separator: "\n", omittingEmptySubsequences: false)
+                .joined(separator: "\n\(currentIndentation)")
             addLineBreak()
             result += currentInlineText
             return true
@@ -149,5 +141,3 @@ private extension _HTMLRenderToken {
         return String(decoding: buffer, as: UTF8.self)
     }
 }
-
-#endif
