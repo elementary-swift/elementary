@@ -43,6 +43,8 @@ public protocol _HTMLRendering {
     mutating func appendToken(_ token: consuming _HTMLRenderToken)
 }
 
+#if !hasFeature(Embedded)
 public protocol _AsyncHTMLRendering {
     mutating func appendToken(_ token: consuming _HTMLRenderToken) async throws
 }
+#endif
