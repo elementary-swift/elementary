@@ -1,4 +1,3 @@
-#if !hasFeature(Embedded)
 extension _RenderingContext {
     @inline(__always)
     @usableFromInline
@@ -23,8 +22,6 @@ extension _RenderingContext {
         #endif
     }
 }
-
-// I do not know why this function does not work in embedded, but currently it crashes the compiler
 
 extension [UInt8] {
     @inline(__always)
@@ -187,4 +184,3 @@ private func withUTF8<Result>(of string: borrowing String, _ body: (UnsafeBuffer
     var string = copy string
     return string.withUTF8(body)
 }
-#endif

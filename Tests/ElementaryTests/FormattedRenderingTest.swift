@@ -57,6 +57,13 @@ struct FormatedRenderingTests {
         )
     }
 
+    @Test func testFormatsWindowsLineBreaks() {
+        HTMLFormattedAssertEqual(
+            p { "This,\r\nis multiline." },
+            "<p>\n  This,\r\n  is multiline.\n</p>"
+        )
+    }
+
     @Test func testFormatsComments() {
         HTMLFormattedAssertEqual(
             div { HTMLComment("Hello") },
