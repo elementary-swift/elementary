@@ -23,7 +23,8 @@ struct PrettyHTMLTextRenderer {
     }
 
     private var result = ""
-    private var currentIndentation = ""
+    private var depth = 0
+    private var currentIndentation: String { String(repeating: indentation, count: depth) }
     private var currentInlineText = ""
     private var currentTokenContext = _HTMLRenderToken.RenderingType.block
     private var isInLineAfterBlockTagOpen = false
@@ -34,12 +35,12 @@ struct PrettyHTMLTextRenderer {
     }
 
     mutating func increaseIndentation() {
-        currentIndentation += indentation
+        depth += 1
     }
 
     mutating func decreaseIndentation() {
-        assert(currentIndentation.hasSuffix(indentation), "invalid indentation state")
-        currentIndentation.removeLast(indentation.count)
+        assert(depth > 0, "invalid indentation state")
+        depth -= 1
     }
 
     mutating func addLineBreak() {
@@ -57,9 +58,10 @@ struct PrettyHTMLTextRenderer {
             currentInlineText = ""
         }
 
-        if currentInlineText.contains("\n") {
-            currentInlineText = currentInlineText.split(separator: "\n", omittingEmptySubsequences: false)
-                .joined(separator: "\n\(currentIndentation)")
+        let newline = UInt8(ascii: "\n")
+        if currentInlineText.utf8.contains(newline) {
+            let lines = currentInlineText.utf8.split(separator: newline, omittingEmptySubsequences: false)
+            currentInlineText = String(decoding: Array(lines.joined(separator: Array("\n\(currentIndentation)".utf8))), as: UTF8.self)
             addLineBreak()
             result += currentInlineText
             return true

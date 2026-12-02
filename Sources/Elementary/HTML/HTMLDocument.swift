@@ -109,7 +109,7 @@ public extension HTMLDocument {
             }
             Elementary.body(attributes: self.bodyAttributes) { self.body }
         }
-        .attributes(.lang(lang), when: lang != defaultUndefinedLanguage)
-        .attributes(.dir(dir), when: dir.value != defaultUndefinedDirection)
+        .attributes(.lang(lang), when: !lang.isEmpty)
+        .attributes(.dir(dir), when: !dir.value.isEmpty)
     }
 }
