@@ -1,6 +1,6 @@
 import Elementary
 
-public func renderSamples() -> [String] {
+func renderSamples() -> [String] {
     [
         Page().render(),
         Card(title: "").render(),
@@ -13,6 +13,7 @@ public func renderSamples() -> [String] {
 
 struct Page: HTMLDocument {
     var title = "Embedded"
+    var lang = "en"
     var head: some HTML { meta(.charset(.utf8)) }
     var body: some HTML { Card(title: "Hello & welcome") }
 }
@@ -21,11 +22,21 @@ struct Card: HTML {
     let title: String
 
     var body: some HTML {
-        if !title.isEmpty {
+        HTMLComment("card")
+        if title.isEmpty {
+            p { "untitled" }
+        } else {
             h2 { title }
         }
-        ul {
-            ForEach(["a", "b"]) { item in li { item } }
+        Group {
+            ul {
+                for item in ["a", "b"] {
+                    li { item }
+                }
+            }
+            ol {
+                ForEach(["c", "d"]) { item in li { item } }
+            }
         }
     }
 }

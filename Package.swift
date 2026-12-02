@@ -24,7 +24,7 @@ let package = Package(
             name: "Elementary",
             swiftSettings: swiftSettings
         ),
-        .target(
+        .executableTarget(
             name: "EmbeddedRendering",
             dependencies: ["Elementary"],
             path: "Tests/EmbeddedRendering",
