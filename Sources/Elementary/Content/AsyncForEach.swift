@@ -1,4 +1,3 @@
-#if !hasFeature(Embedded)
 /// A container that lazily builds content for each element of an `AsyncSequence`.
 ///
 /// When its content is HTML, this element can only be rendered in an async context (ie: by calling
@@ -37,4 +36,3 @@ public extension AsyncForEach {
         self.init(sequence, content: contentBuilder)
     }
 }
-#endif

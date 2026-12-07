@@ -18,8 +18,6 @@ jobs:
       matrix:
         # the Wasm SDK version must exactly match the toolchain version
         include:
-          - swift: "6.3.3"
-            sdk-checksum: cabfa08b73bb8ac783927ecd15fa386e99d0c139c5f232445067bcf58379cae7
           - swift: "6.4.0"
             sdk-checksum: f07b7be3c586d92d7a07051fc6d303b87ebea67eadc40640ba59d5a8b79aa86d
 
@@ -36,4 +34,8 @@ jobs:
             --checksum ${{ matrix.sdk-checksum }}
 
       - name: Build
+        run: swift build --swift-sdk swift-${{ matrix.swift }}-RELEASE_wasm-embedded
+
+      - name: Build Embedded example
+        working-directory: ./Examples/Embedded
         run: swift build --swift-sdk swift-${{ matrix.swift }}-RELEASE_wasm-embedded

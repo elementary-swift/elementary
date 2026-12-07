@@ -67,11 +67,9 @@ public extension HTMLElement where Content == EmptyContent {
     }
 }
 
-#if !hasFeature(Embedded)
 public extension HTMLElement {
     /// Creates a new HTML element with async content.
     @inlinable
-    @_unavailableInEmbedded
     init<AwaitedContent: HTML>(
         _ attributes: MarkupAttribute<Tag>...,
         @ContentBuilder content: @escaping @Sendable () async throws -> AwaitedContent
@@ -83,7 +81,6 @@ public extension HTMLElement {
 
     /// Creates a new HTML element with async content.
     @inlinable
-    @_unavailableInEmbedded
     init<AwaitedContent: HTML>(
         attributes: [MarkupAttribute<Tag>],
         @ContentBuilder content: @escaping @Sendable () async throws -> AwaitedContent
@@ -93,6 +90,5 @@ public extension HTMLElement {
         self.content = AsyncContent(content: content)
     }
 }
-#endif
 
 extension HTMLElement: Sendable where Content: Sendable {}

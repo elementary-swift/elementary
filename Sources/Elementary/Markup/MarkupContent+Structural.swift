@@ -61,8 +61,6 @@ where V0: MarkupContent, V1: MarkupContent, V2: MarkupContent, V3: MarkupContent
     public typealias Body = Never
 }
 
-#if !hasFeature(Embedded)
-@_unavailableInEmbedded
 extension AsyncContent: MarkupContent where Content: MarkupContent {
     public typealias Tag = Content.Tag
     public typealias Body = Never
@@ -77,6 +75,7 @@ extension _ModifiedTaskLocal: MarkupContent where Content: MarkupContent {
     public typealias Body = Never
 }
 
+#if !hasFeature(Embedded)
 @available(iOS 17, *)
 extension _TupleContent: MarkupContent where repeat each Child: MarkupContent {
     public typealias Body = Never

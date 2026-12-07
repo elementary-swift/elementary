@@ -1,4 +1,3 @@
-#if !hasFeature(Embedded)
 public extension MarkupContent {
     /// Renders the HTML content into a single string.
     /// - Returns: The rendered HTML content.
@@ -52,4 +51,3 @@ public protocol HTMLStreamWriter {
     /// Writes a chunk of rendered HTML.
     mutating func write(_ bytes: ArraySlice<UInt8>) async throws
 }
-#endif

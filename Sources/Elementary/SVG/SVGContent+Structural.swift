@@ -51,11 +51,11 @@ extension _TupleContent5: SVGContent where V0: SVGContent, V1: SVGContent, V2: S
 
 extension _TupleContent6: SVGContent where V0: SVGContent, V1: SVGContent, V2: SVGContent, V3: SVGContent, V4: SVGContent, V5: SVGContent {}
 
-#if !hasFeature(Embedded)
 extension AsyncContent: SVGContent where Content: SVGContent {}
 
 extension AsyncForEach: SVGContent where Content: SVGContent {}
 
+#if !hasFeature(Embedded)
 @available(iOS 17, *)
 extension _TupleContent: SVGContent where repeat each Child: SVGContent {}
 #endif

@@ -1,4 +1,3 @@
-#if !hasFeature(Embedded)
 import Synchronization
 
 @available(iOS 18, macOS 15, *)
@@ -23,4 +22,3 @@ protocol SendOnceBoxing<Value>: AnyObject, Sendable {
     associatedtype Value
     func tryTake() -> sending Value?
 }
-#endif

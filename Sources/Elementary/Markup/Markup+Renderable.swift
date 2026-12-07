@@ -1,4 +1,3 @@
-#if !hasFeature(Embedded)
 public extension MarkupContent {
     @inlinable
     static func _render<Renderer: _HTMLRendering>(
@@ -10,7 +9,6 @@ public extension MarkupContent {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -32,7 +30,6 @@ extension _AttributedContent: _Renderable where Content: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -50,4 +47,3 @@ extension _RenderingContext {
         self.attributes = attributes
     }
 }
-#endif

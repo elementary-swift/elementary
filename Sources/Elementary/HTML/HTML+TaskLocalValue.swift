@@ -1,4 +1,3 @@
-#if !hasFeature(Embedded)
 public extension HTML {
     /// Sets the value of a `TaskLocal` for the duration of rendering the content.
     ///
@@ -23,4 +22,3 @@ public extension HTML {
         taskLocalValue(taskLocal, value)
     }
 }
-#endif

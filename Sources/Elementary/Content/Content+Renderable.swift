@@ -1,4 +1,3 @@
-#if !hasFeature(Embedded)
 extension Optional: _Renderable where Wrapped: _Renderable {
     @inlinable
     public static func _render<Renderer: _HTMLRendering>(
@@ -13,7 +12,6 @@ extension Optional: _Renderable where Wrapped: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -37,7 +35,6 @@ extension EmptyContent: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -59,7 +56,6 @@ extension StringContent: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -82,7 +78,6 @@ extension Group: _Renderable where Content: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -108,7 +103,6 @@ extension ForEach: _Renderable where Content: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -136,7 +130,6 @@ extension _ConditionalContent: _Renderable where TrueContent: _Renderable, False
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -164,7 +157,6 @@ extension _ArrayContent: _Renderable where Element: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -192,7 +184,6 @@ extension _TupleContent2: _Renderable where V0: _Renderable, V1: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -220,7 +211,6 @@ extension _TupleContent3: _Renderable where V0: _Renderable, V1: _Renderable, V2
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -250,7 +240,6 @@ extension _TupleContent4: _Renderable where V0: _Renderable, V1: _Renderable, V2
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -282,7 +271,6 @@ extension _TupleContent5: _Renderable where V0: _Renderable, V1: _Renderable, V2
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -317,7 +305,6 @@ where V0: _Renderable, V1: _Renderable, V2: _Renderable, V3: _Renderable, V4: _R
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -334,8 +321,6 @@ where V0: _Renderable, V1: _Renderable, V2: _Renderable, V3: _Renderable, V4: _R
     }
 }
 
-#if !hasFeature(Embedded)
-@_unavailableInEmbedded
 extension AsyncContent: _Renderable where Content: _Renderable {
     @inlinable
     public static func _render<Renderer: _HTMLRendering>(
@@ -347,7 +332,6 @@ extension AsyncContent: _Renderable where Content: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -368,7 +352,6 @@ extension AsyncForEach: _Renderable where Content: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -393,7 +376,6 @@ extension _ModifiedTaskLocal: _Renderable where Content: _Renderable {
         }
     }
 
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -405,6 +387,7 @@ extension _ModifiedTaskLocal: _Renderable where Content: _Renderable {
     }
 }
 
+#if !hasFeature(Embedded)
 @available(iOS 17, *)
 extension _TupleContent: _Renderable where repeat each Child: _Renderable {
     @inlinable
@@ -423,7 +406,6 @@ extension _TupleContent: _Renderable where repeat each Child: _Renderable {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -438,5 +420,4 @@ extension _TupleContent: _Renderable where repeat each Child: _Renderable {
         repeat try await renderElement(each html.value, &renderer)
     }
 }
-#endif
 #endif

@@ -1,4 +1,3 @@
-#if !hasFeature(Embedded)
 extension HTMLTagDefinition {
     @inlinable
     static var renderingType: _HTMLRenderToken.RenderingType {
@@ -23,7 +22,6 @@ extension HTMLElement {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -53,7 +51,6 @@ extension HTMLVoidElement {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -78,7 +75,6 @@ extension HTMLComment {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -101,7 +97,6 @@ extension HTMLRaw {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -111,5 +106,3 @@ extension HTMLRaw {
         try await renderer.appendToken(.raw(html.text))
     }
 }
-
-#endif

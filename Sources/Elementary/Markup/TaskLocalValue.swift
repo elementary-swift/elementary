@@ -1,4 +1,3 @@
-#if !hasFeature(Embedded)
 /// A property wrapper that reads a task-local value from a `TaskLocal`.
 ///
 /// Use `@TaskLocalValue` to conveniently read a value provided via ``HTML/taskLocalValue(_:_:)``.
@@ -46,7 +45,11 @@ public struct TaskLocalValue<T: Sendable>: Sendable {
         case let .taskLocal(taskLocal): return taskLocal.wrappedValue
         case let .optionalTaskLocal(taskLocal):
             guard let value = taskLocal.wrappedValue else {
+                #if hasFeature(Embedded)
+                fatalError("No value set for a required task-local value")
+                #else
                 fatalError("No value set for \(T.self) in \(taskLocal)")
+                #endif
             }
 
             return value
@@ -65,4 +68,3 @@ public struct _ModifiedTaskLocal<T: Sendable, Content> {
 }
 
 extension _ModifiedTaskLocal: Sendable where Content: Sendable {}
-#endif

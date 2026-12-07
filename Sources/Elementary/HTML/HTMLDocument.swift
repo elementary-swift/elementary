@@ -67,7 +67,6 @@ public extension HTMLDocument {
     var bodyAttributes: [HTMLAttribute<HTMLTag.body>] { [] }
 }
 
-#if !hasFeature(Embedded)
 // NOTE: this is a bit messy after the renaming of var content to var body
 public extension HTMLDocument {
     static func _render<Renderer: _HTMLRendering>(
@@ -82,7 +81,6 @@ public extension HTMLDocument {
         render(html.__body, into: &renderer, with: context)
     }
 
-    @_unavailableInEmbedded
     static func _render<Renderer: _AsyncHTMLRendering>(
         _ html: consuming Self,
         into renderer: inout Renderer,
@@ -109,8 +107,7 @@ public extension HTMLDocument {
             }
             Elementary.body(attributes: self.bodyAttributes) { self.body }
         }
-        .attributes(.lang(lang), when: lang != defaultUndefinedLanguage)
-        .attributes(.dir(dir), when: dir.value != defaultUndefinedDirection)
+        .attributes(.lang(lang), when: !lang.isEmpty)
+        .attributes(.dir(dir), when: !dir.value.isEmpty)
     }
 }
-#endif

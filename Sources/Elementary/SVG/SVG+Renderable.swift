@@ -1,4 +1,3 @@
-#if !hasFeature(Embedded)
 extension SVGTagDefinition {
     @inlinable
     static var renderingType: _HTMLRenderToken.RenderingType {
@@ -27,7 +26,6 @@ extension SVGElement {
     }
 
     @inlinable
-    @_unavailableInEmbedded
     public static func _render<Renderer: _AsyncHTMLRendering>(
         _ svg: consuming Self,
         into renderer: inout Renderer,
@@ -46,4 +44,3 @@ extension SVGElement {
         try await renderer.appendToken(.endTag(Tag.name, type: Tag.renderingType))
     }
 }
-#endif
