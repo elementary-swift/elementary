@@ -2,6 +2,16 @@
 public protocol MarkupTagDefinition: Sendable {
     /// The name of the tag as it is rendered in a document.
     static var name: String { get }
+
+    /// Internal property that controls formatted rendering of the element (inline or block).
+    ///
+    /// A default implementation is provided that returns `false`.
+    static var _rendersInline: Bool { get }
+}
+
+public extension MarkupTagDefinition {
+    @inlinable
+    static var _rendersInline: Bool { false }
 }
 
 /// A namespace for shared markup traits.

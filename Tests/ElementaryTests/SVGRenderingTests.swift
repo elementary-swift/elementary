@@ -484,6 +484,69 @@ struct SVGRenderingTests {
             "<svg><g id=\"x\"><path d=\"M2 2\"><title>Async Path</title></path></g></svg>"
         )
     }
+
+    @Test func rendersNestedSVG() async throws {
+        try await SVGAssertEqual(
+            div {
+                SVG.svg(.xmlns(), .viewBox(0, 0, 20, 20)) {
+                    SVG.nestedSVG(.x(5), .y(5), .width(10), .height(10), .viewBox(0, 0, 1, 1), .fill("red")) {
+                        SVG.rect(.width(1), .height(1))
+                    }
+                    SVG.nestedSVG()
+                }
+            },
+            """
+            <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><svg x="5" y="5" width="10" height="10" viewBox="0 0 1 1" fill="red"><rect width="1" height="1" /></svg><svg /></svg></div>
+            """
+        )
+    }
+
+    @Test func rendersFormattedNestedSVG() {
+        SVGFormattedAssertEqual(
+            div {
+                SVG.svg {
+                    SVG.nestedSVG {
+                        SVG.path(.d("M0 0"))
+                    }
+                }
+            },
+            """
+            <div>
+              <svg>
+                <svg>
+                  <path d="M0 0" />
+                </svg>
+              </svg>
+            </div>
+            """
+        )
+    }
+
+    @Test func mergesAttributesOnOuterAndNestedSVG() async throws {
+        try await SVGAssertEqual(
+            SVG.svg(.class("outer")) {
+                SVG.nestedSVG(.class("nested")) {
+                    SVG.path(.d("M0 0"))
+                }
+                .attributes(.class("active"), .width(10))
+            }
+            .attributes(.class("active"), .width(20)),
+            """
+            <svg class="outer active" width="20"><svg class="nested active" width="10"><path d="M0 0" /></svg></svg>
+            """
+        )
+    }
+
+    @Test func rendersReusableSVGContentWithNestedSVGRoot() async throws {
+        try await SVGAssertEqual(
+            SVG.svg {
+                NestedIcon()
+            },
+            """
+            <svg><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" /></svg></svg>
+            """
+        )
+    }
 }
 
 private func SVGAssertEqual(_ html: some MarkupContent, _ expected: String, sourceLocation: SourceLocation = #_sourceLocation) async throws
@@ -518,5 +581,13 @@ private struct CheckmarkIcon: SVGContent {
             .fill(.none),
             .stroke("currentColor")
         )
+    }
+}
+
+private struct NestedIcon: SVGContent {
+    var body: some SVGContent {
+        SVG.nestedSVG(.viewBox(0, 0, 24, 24)) {
+            CheckmarkIcon()
+        }
     }
 }

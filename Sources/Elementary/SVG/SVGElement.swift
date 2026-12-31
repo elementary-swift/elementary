@@ -1,5 +1,5 @@
 /// An SVG element that can contain SVG content.
-public struct SVGElement<Tag: SVGTagDefinition, Content: SVGContent>: _Attributed, SVGContent {
+public struct SVGElement<Tag: MarkupTagDefinition, Content: SVGContent>: _Attributed, MarkupContent {
     public typealias Body = Never
 
     public var _attributes: _AttributeStorage
@@ -68,4 +68,5 @@ public extension SVGElement where Content == EmptyContent {
 
 extension SVGElement: Sendable where Content: Sendable {}
 
-extension SVGElement: HTML where Tag == SVGTag.svg {}
+extension SVGElement: SVGContent where Tag: SVGTagDefinition {}
+extension SVGElement: HTML where Tag: HTMLTagDefinition {}

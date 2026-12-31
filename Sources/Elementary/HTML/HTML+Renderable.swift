@@ -1,5 +1,5 @@
 #if !hasFeature(Embedded)
-extension HTMLTagDefinition {
+extension MarkupTagDefinition {
     @inlinable
     static var renderingType: _HTMLRenderToken.RenderingType {
         _rendersInline ? .inline : .block

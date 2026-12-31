@@ -28,21 +28,11 @@ public enum SVG {}
 public enum SVGTag {}
 
 /// A type that represents an SVG tag.
-public protocol SVGTagDefinition: MarkupTagDefinition {
-    /// Internal property that controls formatted rendering of the element (inline or block).
-    ///
-    /// A default implementation is provided that returns `false`.
-    static var _svgRendersInline: Bool { get }
-}
-
-public extension SVGTagDefinition {
-    @inlinable
-    static var _svgRendersInline: Bool { false }
-}
+public protocol SVGTagDefinition: MarkupTagDefinition {}
 
 public extension SVGTagDefinition where Self: SVGTrait.RenderedInline {
     @inlinable
-    static var _svgRendersInline: Bool { true }
+    static var _rendersInline: Bool { true }
 }
 
 /// An SVG attribute that can be applied to an SVG element of the associated tag.

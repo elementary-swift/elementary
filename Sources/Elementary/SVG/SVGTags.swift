@@ -1,5 +1,6 @@
 public extension SVGTag {
-    enum svg: SVGTagDefinition, MarkupTrait.AllowsAttributes, HTMLTagDefinition { public static let name = "svg" }
+    enum svg: HTMLTagDefinition, MarkupTrait.AllowsAttributes { public static let name = "svg" }
+    enum nestedSVG: SVGTagDefinition, MarkupTrait.AllowsAttributes { public static let name = "svg" }
     enum g: SVGTagDefinition, MarkupTrait.AllowsAttributes { public static let name = "g" }
     enum defs: SVGTagDefinition, MarkupTrait.AllowsAttributes { public static let name = "defs" }
     enum symbol: SVGTagDefinition, MarkupTrait.AllowsAttributes { public static let name = "symbol" }
@@ -30,6 +31,8 @@ public extension SVGTag {
 
 public extension SVG {
     typealias svg<Content: SVGContent> = SVGElement<SVGTag.svg, Content>
+    /// An `svg` element inside another `svg`, with its own viewport.
+    typealias nestedSVG<Content: SVGContent> = SVGElement<SVGTag.nestedSVG, Content>
     typealias g<Content: SVGContent> = SVGElement<SVGTag.g, Content>
     typealias defs<Content: SVGContent> = SVGElement<SVGTag.defs, Content>
     typealias symbol<Content: SVGContent> = SVGElement<SVGTag.symbol, Content>
