@@ -1,11 +1,4 @@
 #if !hasFeature(Embedded)
-extension SVGTagDefinition {
-    @inlinable
-    static var renderingType: _HTMLRenderToken.RenderingType {
-        _svgRendersInline ? .inline : .block
-    }
-}
-
 extension SVGElement {
     @inlinable
     public static func _render<Renderer: _HTMLRendering>(

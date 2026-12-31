@@ -19,19 +19,9 @@
 public protocol HTML<Tag>: MarkupContent where Tag: HTMLTagDefinition, Body: HTML {}
 
 /// A type that represents an HTML tag.
-public protocol HTMLTagDefinition: MarkupTagDefinition {
-    /// Internal property that controls formatted rendering of the element (inline or block).
-    ///
-    /// A default implementation is provided that returns `false`.
-    static var _rendersInline: Bool { get }
-}
+public protocol HTMLTagDefinition: MarkupTagDefinition {}
 
 extension Never: HTMLTagDefinition {}
-
-public extension HTMLTagDefinition {
-    @inlinable
-    static var _rendersInline: Bool { false }
-}
 
 public extension HTMLTagDefinition where Self: HTMLTrait.RenderedInline {
     static var _rendersInline: Bool { true }

@@ -17,6 +17,7 @@ public extension SVGTrait.Attributes {
 }
 
 extension SVGTag.svg: SVGTrait.Attributes.ViewBox {}
+extension SVGTag.nestedSVG: SVGTrait.Attributes.ViewBox {}
 extension SVGTag.symbol: SVGTrait.Attributes.ViewBox {}
 extension SVGTag.marker: SVGTrait.Attributes.ViewBox {}
 extension SVGTag.pattern: SVGTrait.Attributes.ViewBox {}
@@ -44,6 +45,7 @@ public extension SVGTrait.Attributes {
 }
 
 extension SVGTag.svg: SVGTrait.Attributes.Sizing {}
+extension SVGTag.nestedSVG: SVGTrait.Attributes.Sizing {}
 extension SVGTag.symbol: SVGTrait.Attributes.Sizing {}
 extension SVGTag.use: SVGTrait.Attributes.Sizing {}
 extension SVGTag.rect: SVGTrait.Attributes.Sizing {}
@@ -66,6 +68,7 @@ public extension SVGTrait.Attributes {
 }
 
 extension SVGTag.svg: SVGTrait.Attributes.Position {}
+extension SVGTag.nestedSVG: SVGTrait.Attributes.Position {}
 extension SVGTag.symbol: SVGTrait.Attributes.Position {}
 extension SVGTag.use: SVGTrait.Attributes.Position {}
 extension SVGTag.rect: SVGTrait.Attributes.Position {}
@@ -103,6 +106,7 @@ public extension SVGTrait.Attributes {
 }
 
 extension SVGTag.svg: SVGTrait.Attributes.Presentation {}
+extension SVGTag.nestedSVG: SVGTrait.Attributes.Presentation {}
 extension SVGTag.g: SVGTrait.Attributes.Presentation {}
 extension SVGTag.symbol: SVGTrait.Attributes.Presentation {}
 extension SVGTag.use: SVGTrait.Attributes.Presentation {}
